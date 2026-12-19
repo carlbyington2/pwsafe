@@ -213,7 +213,7 @@ bool Clipboard::HasData(const StringX &data) const
     // Our data is of type text
     if (
       wxTheClipboard->IsSupported(wxDF_TEXT) ||
-      wxTheClipboard->IsSupported(wxDF_UNICODETEXT)) 
+      wxTheClipboard->IsSupported(wxDF_UNICODETEXT))
     {
       wxTextDataObject textData;
       wxTheClipboard->GetData(textData);
@@ -234,10 +234,6 @@ bool Clipboard::ClearCBData()
   wxMutexLocker clip(m_clipboardMutex);
 
 #if defined(__WXGTK__)
-  // Don't read the clipboard back to check that it still holds our data:
-  // that is a blocking round trip, and on Wayland and XWayland it does not
-  // complete while our window lacks keyboard focus. Closing the window
-  // from the GNOME overview then left it on screen until it was clicked.
   // s_ownClipboardData tells us, without a round trip, whether we still own
   // the clipboard. Only call Clear() if we do: on Wayland
   // wxClipboard::Clear() empties the clipboard whoever owns it, because
